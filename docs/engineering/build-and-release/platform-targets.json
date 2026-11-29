@@ -115,12 +115,12 @@
     "cursor": {
       "supported_min": "3.18.9",
       "supported_min_source": "Cursor documents no minimum version for plugins; the floor is the version actually validated rather than guessed. The previous 0.45.0 floor predates Cursor's plugin system entirely",
-      "validated_against": "3.31.15",
-      "latest_known": "3.31.15",
+      "validated_against": "3.32.10",
+      "latest_known": "3.32.10",
       "changelog_feature": "3.11",
       "changelog_date": "2026-11-06",
-      "verified_on": "2026-11-22",
-      "verification_method": "Documentary review 2026-11-22: official Cursor download API stable desktop **3.31.15**; cursor.com/changelog still through date-only **2026-11-06** (Voice Chat) and **2026-11-05** (Live Apps); IDE notes through **3.30** (no 3.31 section yet); CLI changelog through **2026-11-17**. Catalog remains manifest-only \u2014 no plugin API change. Marketplace Customize install now shows Adding\u2026 / admin refusal (3.30) \u2014 host UX only. Prior: 3.30.14 (2026-11-15).",
+      "verified_on": "2026-11-29",
+      "verification_method": "Documentary review 2026-11-29: official Cursor download API stable desktop **3.32.10**; cursor.com/changelog still through date-only **2026-11-06** (Voice Chat) and **2026-11-05** (Live Apps); IDE + Agents Window notes through **3.31** (no 3.32 section yet); CLI changelog through **2026-11-19**. Catalog remains manifest-only \u2014 no plugin API change. Customize/Agents Window marketplace install shows Adding\u2026 / admin refusal (3.30/3.31); MCP admin limit labels (3.31) are host UX only. Prior: 3.31.15 (2026-11-22).",
       "install_doc": "docs/user/install/cursor.md",
       "doc_urls": [
         "https://cursor.com/docs/plugins",
@@ -201,9 +201,12 @@
         "dashboard-plugins-and-mcps-label-2026-11-06",
         "voice-chat-agents-docs-2026-11-06",
         "desktop-3.31.15",
-        "cli-changelog-2026-11-17",
-        "ide-notes-through-3.30",
-        "marketplace-install-progress-docs-3.30"
+        "cli-changelog-2026-11-19",
+        "ide-notes-through-3.31",
+        "marketplace-install-progress-docs-3.30",
+        "desktop-cli-observed-3.32.10",
+        "agents-window-notes-through-3.31",
+        "ide-mcp-admin-limits-3.31"
       ],
       "capabilities": [
         "marketplace",
