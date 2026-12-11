@@ -19,7 +19,7 @@
         "url": "https://github.com/Tamircohen28/tamirs-superpowers.git",
         "ref": "master"
       },
-      "description": "A portable agent toolkit — 31 skills, 10 specialist agents, worktree hooks and MCP stubs — shipped from one canonical source to six agent surfaces across five platforms: Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI and OpenCode."
+      "description": "A portable agent toolkit — 30 skills, 10 specialist agents, worktree hooks and MCP stubs — shipped from one canonical source to six agent surfaces across five platforms: Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI and OpenCode."
     },
     {
       "name": "jose-claudinho",
