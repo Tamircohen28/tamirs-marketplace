@@ -7,6 +7,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ---
 
 ## [Unreleased]
+- **Cursor 3.11 (+2026-11-06 / desktop 3.33.23):** desktop/`validated_against`/`latest_known` **3.32.10 → 3.33.23**. Document **3.33** chat-import skip-on-timeout and Cloud Agent week-of-2026-11-09 controls. Catalog remains manifest-only. Cursor-only (`Tamircohen28/plugins` alias).
+
+- **Cursor 3.11 (+2026-11-06 / desktop 3.32.10):** desktop/`validated_against`/`latest_known` **3.31.15 → 3.32.10**; `cli_changelog_date` **2026-11-17 → 2026-11-19**. Document IDE+Agents Window notes through **3.31** (marketplace install progress/admin refusal; MCP admin limit labels). Catalog remains manifest-only. Cursor-only (`Tamircohen28/plugins` alias).
+
+
+- **Cursor 3.11 (+2026-11-06 / desktop 3.31.15):** desktop/validated/latest pin **3.30.14 → 3.31.15** (download API 2026-11-22); `cli_changelog_date` **2026-08-26 → 2026-11-17**. Feature pin **3.11** / **2026-11-06**. Document IDE 3.30 marketplace install progress / admin-refusal UX and CLI through **2026-11-17**. Catalog remains manifest-only. Cursor-only.
 
 ### Changed
 - **Claude Code 2.1.319 validated live (2026-11-06).** `validated_against` and

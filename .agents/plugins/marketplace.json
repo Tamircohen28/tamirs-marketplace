@@ -16,7 +16,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools",
-      "description": "A portable agent toolkit \u2014 31 skills, 10 specialist agents, worktree hooks and MCP stubs \u2014 shipped from one canonical source to six agent surfaces across five platforms: Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI and OpenCode."
+      "description": "A portable agent toolkit \u2014 30 skills, 10 specialist agents, worktree hooks and MCP stubs \u2014 shipped from one canonical source to six agent surfaces across five platforms: Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI and OpenCode."
     },
     {
       "name": "jose-claudinho",
