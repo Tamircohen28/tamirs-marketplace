@@ -15,6 +15,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Cursor 3.11 (+2026-11-06 / desktop 3.31.15):** desktop/validated/latest pin **3.30.14 → 3.31.15** (download API 2026-11-22); `cli_changelog_date` **2026-08-26 → 2026-11-17**. Feature pin **3.11** / **2026-11-06**. Document IDE 3.30 marketplace install progress / admin-refusal UX and CLI through **2026-11-17**. Catalog remains manifest-only. Cursor-only.
 
 ### Changed
+- **Claude Code 2.1.346 validated live (2026-12-13).** `validated_against` and
+  `latest_known` advance **2.1.332 → 2.1.346** against a local `claude --version` of
+  2.1.346 (no 2.1.338, 2.1.342, 2.1.343 or 2.1.344 was published).
+  `claude plugin validate --strict .` passed on the marketplace manifest and
+  `make validate-skills` passed with 0 findings on `.agents/skills`. The install guide
+  now documents `/plugin install <git address>` (2.1.337: `git@`, `https://` or
+  `owner/repo`) as a way to install one plugin without the catalog, and covers
+  `requiredByOrganization` in `claude plugin list --json` (2.1.335), the 64 KB
+  frontmatter limit (2.1.340; `run-plugins-catalog` has 477 bytes) and accept edits mode
+  asking before every `mv` (2.1.340; unattended runs need `Bash(mv *)`). 2.1.336 made
+  `--strict` fail on files in a plugin's `bin/` folder and 2.1.346 eased that to a note;
+  this repo has no `bin/` folder. Nothing in 2.1.333 – 2.1.346 changes the marketplace
+  manifest schema. Only the Claude Code entry changes; README badge/table, quick-start
+  and install index tables, `platform-targets.json`/`.md` and
+  `docs/user/install/claude-code.md` updated to match. Closes #53.
+- **Claude Code 2.1.332 reviewed (2026-11-25).** `validated_against` and `latest_known`
+  advance **2.1.327 → 2.1.332** (documentary review of the published changelog).
+  `plugin.json` gains `optionalDependencies` (2.1.331, a per-plugin field), and managed
+  `extraKnownMarketplaces` marketplaces auto-update by default from a release on or after
+  November 30, 2026 (opt out with `"autoUpdate": false`), documented in the install
+  guide's Managed section.
 - **Claude Code 2.1.327 reviewed (2026-11-18).** `validated_against` and `latest_known`
   advance **2.1.322 → 2.1.327** (documentary review of the published
   `anthropics/claude-code` CHANGELOG.md; no 2.1.324 was ever published — the sequence

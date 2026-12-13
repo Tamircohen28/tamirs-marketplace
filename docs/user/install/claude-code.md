@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Validated against** | Claude Code **2.1.332** |
+| **Validated against** | Claude Code **2.1.346** |
 | **Minimum supported** | **2.0.0** |
 | **Marketplace manifest** | `.claude-plugin/marketplace.json` (canonical) |
 | **Official docs** | [Marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) · [Plugins reference](https://code.claude.com/docs/en/plugins-reference) |
@@ -15,7 +15,7 @@ claude --version
 
 ## Prerequisites
 
-- Claude Code 2.0.0 or newer — 2.1.332 is what this release was validated on
+- Claude Code 2.0.0 or newer — 2.1.346 is what this release was validated on
 - Nothing else. Installing plugins needs no Python and no clone; Python 3 is a
   **contributor**-only dependency for `make generate`.
 
@@ -236,6 +236,25 @@ can skip the catalog entirely:
 /plugin install headhunter@headhunter
 ```
 
+### Install one plugin from its git address (2.1.337+)
+
+Since Claude Code 2.1.337, `/plugin install` in the terminal also takes a plugin's **git
+address** directly, so a single plugin installs and is usable right away with no
+marketplace added at all. It accepts the three address forms git does:
+
+```text
+/plugin install Tamircohen28/headhunter
+/plugin install https://github.com/Tamircohen28/headhunter.git
+/plugin install git@github.com:Tamircohen28/headhunter.git
+```
+
+Use the `owner/repo` or `https://` form unless you have SSH keys set up for GitHub. This
+path bypasses the catalog: you get the plugin, but not `tamirs-marketplace` in
+`claude plugin marketplace list`, so `claude plugin marketplace update tamirs-marketplace`
+won't refresh it. Prefer the catalog install above when you want all three plugins kept
+current together. On a CLI older than 2.1.337, use the two-step standalone install
+instead.
+
 ## Plugin sources: git, archive, and command (2.1.224+ / 2.1.229+)
 
 Every entry in this catalog is a `github` source pinned to a branch — installing fetches
@@ -365,6 +384,50 @@ managed `extraKnownMarketplaces` will auto-update by default. An admin who has p
 update should set `"autoUpdate": false` on that entry before this takes effect; `/status`
 (since 2.1.329) lists which managed marketplaces currently get no automatic updates, and
 why.
+
+## Claude Code 2.1.333 – 2.1.346
+
+Validated live on **2026-12-13** against a local `claude --version` of
+`2.1.346 (Claude Code)`, the newest release in the published
+[changelog](https://code.claude.com/docs/en/changelog). `validated_against` and
+`latest_known` advance **2.1.332 → 2.1.346**. No 2.1.338, 2.1.342, 2.1.343 or 2.1.344
+was published. `claude plugin validate --strict .` passed on this catalog's manifest
+and `make validate-skills` passed with 0 findings on `.agents/skills`.
+
+- **2.1.333:** `claude plugin validate` lists, under `Runs`, the commands and servers a
+  plugin's or marketplace's own files name. This catalog's list is empty: its manifest
+  only points at three git sources.
+- **2.1.335 — `requiredByOrganization` in `claude plugin list --json`:** a plugin your
+  organization requires carries this field, so a script that reads the list can tell an
+  admin-required catalog plugin from one you installed yourself.
+- **2.1.336 — `bin/` folders:** `claude plugin validate` warns on files in a plugin's
+  `bin/` folder, which claude.ai refuses, and `--strict` fails on them. **2.1.346** turns
+  the warning into a note, so `--strict` passes again. This catalog has no `bin/` folder.
+  Also since 2.1.336, `claude plugin update` falls back to HTTPS for a GitHub plugin when
+  SSH isn't set up.
+- **2.1.337 — `/plugin install <git address>`:** installs one plugin straight from a
+  `git@`, `https://` or `owner/repo` address. See
+  [Install one plugin from its git address](#install-one-plugin-from-its-git-address-21337).
+- **2.1.339:** `/plugin install <name>@tamirs-marketplace` installs at user scope as
+  soon as you type it instead of opening the details screen, and open sessions load a
+  newly installed plugin without `/reload-plugins`.
+- **2.1.340 — 64 KB frontmatter limit:** a project or plugin skill, command or agent
+  whose frontmatter is over 64 KB no longer loads, and `/status` names the file. This
+  catalog's `run-plugins-catalog` skill has 477 bytes of frontmatter.
+- **2.1.340 — accept edits mode asks before every `mv`.** A headless, background or
+  scheduled run in accept edits mode now stalls on its first `mv` unless an allow rule
+  such as `Bash(mv *)` is set. Add one to the settings of any automation that runs a
+  catalog plugin's skills unattended in that mode.
+- **2.1.340:** most edits to a third-party marketplace's listing of a plugin reach you
+  only with a new plugin version or a reinstall, and plugin downloads fail when git
+  can't apply an `insteadOf` address rewrite from your git template.
+- **2.1.341 / 2.1.345 — reliability:** plugin installs no longer hang for up to 10
+  minutes when npm or git doesn't respond, and a marketplace update that brings a bad
+  `marketplace.json` no longer stops that marketplace's plugins loading.
+- **2.1.346:** `claude plugin uninstall` and `/plugin` warn when a plugin's saved options
+  or secrets may not have been deleted, and say what to do next.
+- Nothing in 2.1.333 – 2.1.346 changes the marketplace manifest schema or requires a
+  change to `.agents/skills` frontmatter.
 
 ## Claude Code 2.1.328 – 2.1.332
 
@@ -1578,6 +1641,8 @@ catalog's automation token gets `workflows` scope.
 | `claude plugin validate --strict` run against one of the three listed plugin repos reported nothing, even though its `plugin.json` has real warnings | Before 2.1.289, validate silently skipped a plugin folder that also held a marketplace manifest — true of all three listed plugins, which ship both for their standalone install path. Fixed in 2.1.289 — re-run on 2.1.289+ to see real results (confirmed live: `headhunter` has 3 pre-existing unknown-field warnings; `tamirs-superpowers` and `jose-claudinho` are clean). |
 | A fork's plugin or marketplace name silently stops showing up after adding more characters to it | Since 2.1.292, a plugin or skill `name` over 256 characters is ignored at load time instead of partially working. This catalog's own name and all three plugin names are 19 characters or fewer, so unaffected — a consideration only if you fork and rename. |
 | `claude plugin test` on a plugin's mod directory used to pass even though a hook's `expect` failed | Before 2.1.292, a failing `expect` inside a mod's hook test could pass silently. Fixed in 2.1.292 — re-run `claude plugin test <dir>` on the current CLI. `tamirs-superpowers`' mod suite passes 21/21 live on 2.1.293. |
+| A headless, background or scheduled run in accept edits mode stalls at an `mv` | Since 2.1.340, accept edits mode asks before every `mv`. Add an allow rule such as `Bash(mv *)` to that run's settings. |
+| `claude plugin validate --strict` fails on files in a plugin's `bin/` folder | 2.1.336 – 2.1.345 only: `--strict` fails on a `bin/` folder, which claude.ai refuses. 2.1.346 reports it as a note instead. This catalog has no `bin/` folder. |
 | Running `/run-plugins-catalog` from a scheduled task or `/loop` now stops to ask for confirmation | Since 2.1.325, scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks. This catalog's `run-plugins-catalog` skill declares `allowed-tools: [Bash]`, so this is expected — add `Skill(run-plugins-catalog)` to `permissions.allow` to run it unattended. |
 
 More: [troubleshooting.md](../troubleshooting.md).
