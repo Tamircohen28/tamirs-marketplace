@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_reviewed": "2026-11-06",
+  "last_reviewed": "2026-12-13",
   "reviewed_by_skill": "tamirs-superpowers@1.12.0",
   "supported_targets": [
     "claude_code",
@@ -12,10 +12,10 @@
     "claude_code": {
       "supported_min": "2.0.0",
       "supported_min_source": "the .claude-plugin/marketplace.json schema this catalog ships has been stable since 2.0.0; the previous floor was never validated",
-      "validated_against": "2.1.319",
-      "latest_known": "2.1.319",
-      "verified_on": "2026-11-06",
-      "verification_method": "Live-CLI revalidation on 2026-11-06 -- `claude --version` on the maintainer machine reports `2.1.319 (Claude Code)`, matching the newest release published on GitHub (anthropics/claude-code v2.1.319, 2026-11-06T17:04Z, confirmed via `gh release view`). `validated_against` and `latest_known` both advance from 2.1.318 to **2.1.319** (one release). Ran live against the 2.1.319 CLI: `claude plugin validate --strict .` (marketplace manifest: passed), `make validate-skills` (`claude plugin validate --strict --json .agents/skills`: PASS, 0 findings), `scripts/validate-marketplace.sh .` with the CLI step enabled (passed; 3 pre-existing warnings), then `make repo-standards-gate` and `make agent:check`. Reviewed the 2.1.319 notes for catalog surface: `--add-dir` directories now register plugin marketplaces only after that directory's own trust dialog is accepted (install-time host behavior; this catalog is added with `claude plugin marketplace add`, not via `--add-dir`); `claude plugin update` / `/plugin` \"Update now\" and background auto-update now install dependencies added by a new plugin version (host-side fix; this catalog's one `allowCrossMarketplaceDependenciesOn` entry needs no change); `${CLAUDE_PLUGIN_ROOT}` is now substituted in a plugin `subagentStatusLine` (plugin-side, none of this catalog's manifests declare one); VS Code's remove-marketplace confirmation now checks installed plugins (host UI). The rest (auto mode server check, MCP tasks, `permissions.denyInsteadOfPrompting`, apps gateway, Bash permission fixes, Claude in Chrome shortcut tools removed) is host/CLI/gateway surface. None touches the marketplace manifest schema or `.agents/skills` frontmatter.",
+      "validated_against": "2.1.346",
+      "latest_known": "2.1.346",
+      "verified_on": "2026-12-13",
+      "verification_method": "Live-CLI validation 2026-12-13 -- `claude --version` on the maintainer machine reports `2.1.346 (Claude Code)`, the newest release in the published code.claude.com/docs/en/changelog. `validated_against` and `latest_known` both advance **2.1.332 -> 2.1.346** (no 2.1.338, 2.1.342, 2.1.343 or 2.1.344 was published; the sequence jumps 2.1.337 to 2.1.339 and 2.1.341 to 2.1.345). Ran live against the 2.1.346 CLI: `claude plugin validate --strict .` (marketplace manifest: passed; `--json` reports 0 errors, 0 warnings, 0 notes and every 2.1.333 `runs` list empty, since the manifest only points at three git sources), `make validate-skills` (`claude plugin validate --strict --json .agents/skills`: PASS, 0 findings), `scripts/check-platform-targets.sh`, `make validate` and `make agent:check`. No `bin/` folder exists anywhere in this repo. Reviewed for catalog surface: **2.1.333** adds a `Runs` list to `claude plugin validate` for the commands and servers a plugin's or marketplace's own files name (empty for this catalog) and fixes `/reload-plugins` and `plugin marketplace add` installing only one of a plugin's optional dependencies on a new machine, plus two skill folders of the same name running different skills between sessions (now a `/plugin` warning). **2.1.334** fixes `${user_config.KEY}` in plugin skills and agents ignoring the option's declared default and refuses a plugin install past a disk-size limit -- host-side, no manifest change. **2.1.335** adds `requiredByOrganization` to `claude plugin list --json` for plugins an organization requires (relevant to an admin who force-enables a catalog plugin; this catalog sets nothing), and cloud sessions now load plugins and mods from a repository's `.claude/skills`. **2.1.336** adds a `claude plugin validate` warning for files in a plugin's `bin/` folder, which claude.ai refuses, and makes `--strict` fail on it; **2.1.346** demotes that to a note so `--strict` no longer fails. This repo has no `bin/` folder, so neither state affects it; 2.1.336 also lets `claude plugin update` fall back to HTTPS for GitHub plugins when SSH isn't set up. **2.1.337** adds `/plugin install <git address>` in the terminal (a `git@`, `https://` or `owner/repo` address installs one plugin directly) -- documented in the install guide as a catalog-bypassing path for a single plugin; adds \"Run in background\" for skills (opt out with `background: false`); and refuses `--config` options for a plugin an organization blocks. **2.1.339** makes `/plugin install <name>@<marketplace>` install at user scope immediately and lets open sessions load newly installed plugins without `/reload-plugins`. **2.1.340** stops loading a project or plugin skill, command or agent whose frontmatter is over 64 KB (`/status` names the file) -- `.agents/skills/run-plugins-catalog/SKILL.md` frontmatter is 477 bytes; changes accept edits mode to ask before every `mv`, so headless, background and scheduled runs in that mode need an allow rule such as `Bash(mv *)`; makes most edits to a third-party marketplace listing reach users only with a new plugin version or a reinstall; fails plugin downloads when git can't apply an `insteadOf` rewrite; and warns when an organization-required plugin can't be installed. **2.1.341** stops plugin installs hanging up to 10 minutes when npm or git doesn't respond. **2.1.345** stops plugins being uninstalled after a rename when their marketplace can't be read, and stops a marketplace update that brings a bad `marketplace.json` from unloading its plugins. **2.1.346** adds a `claude plugin uninstall` warning when saved options or secrets may not have been deleted, and fixes Bitbucket marketplaces over SSH. Nothing in 2.1.333-2.1.346 changes the marketplace manifest schema or requires a change to `.agents/skills` frontmatter. Prior: Documentary review 2026-11-25 against the published code.claude.com/docs/en/changelog, covering 2.1.328 through the newest release **2.1.332** (no live CLI on this run, same method tier as prior passes). `validated_against` and `latest_known` advance **2.1.327 -> 2.1.332**. Reviewed for catalog surface: **2.1.328** ships auto mode for Opus/Sonnet 4.6 on third-party gateways, `\"onFailure\": \"block\"` for `mcp_tool` hooks, and self-hosted-runner/host surface -- no marketplace-manifest-relevant change for a repo with no MCP hooks of its own. **2.1.329** adds a \"Marketplace auto-update\" row to `/status` naming managed marketplaces that get no automatic updates and why -- informational CLI surface, no manifest change; this catalog is not itself declared under a managed `extraKnownMarketplaces` by default, so the row would not apply unless an admin pins it that way (see Managed section). **2.1.330** adds `commandPrinted`/`commandFailed` fields to `claude plugin install --json` results (diagnostic only, no manifest surface) and a notice in cloud/self-hosted-runner sessions when a plugin marketplace can't be fetched because its repository isn't one of the session's -- relevant only to consumers running this catalog's install inside a cloud or self-hosted-runner session without the repo checked out there, no manifest change needed on this side. **2.1.331** adds `optionalDependencies` to `plugin.json`: a plugin can list dependencies that install alongside it but can be disabled or uninstalled independently -- a per-plugin `plugin.json` field, not a marketplace-catalog field, so it does not touch this repo's own `.claude-plugin/marketplace.json`; a real opportunity for the three plugins this catalog points to if any wants to make a bundled dependency optional (tracked below, out of this repo's own scope; `tamirs-superpowers` is covered by its own nightly pass). **2.1.331** also announces that, in a future release on or after **November 30, 2026**, plugin marketplaces declared in managed `extraKnownMarketplaces` will auto-update by default, opt out per entry with `\"autoUpdate\": false` -- documented in the install guide's Managed (enterprise) environments section since an admin who has pinned `Tamircohen28/tamirs-marketplace` there should know its plugins start auto-updating unless they opt out, five days from this review. **2.1.332** adds MCP-server-hosted skills (beta, shown as `server:skill` in the `/` menu) and a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands at load -- host/CLI surface; none of this catalog's three plugins ship MCP-server-hosted skills today, and the catalog's own `run-plugins-catalog` skill's shell commands are unaffected since the new hook only gates skills that declare one. Nothing in 2.1.328-2.1.332 requires a change to the marketplace manifest schema or `.agents/skills` frontmatter. Prior: Documentary review 2026-11-18 against the published anthropics/claude-code CHANGELOG.md, covering 2.1.323 through the newest release **2.1.327** (no 2.1.324 was published; the sequence jumps 2.1.323 to 2.1.325). `validated_against` and `latest_known` advance **2.1.322 -> 2.1.327** (no live CLI on this run, so this is changelog-only, same method tier as the Codex/OpenCode documentary reviews recorded below). Reviewed for catalog surface: **2.1.323** adds `engines[\"claude-code\"]` to `plugin.json` so a plugin outside its stated Claude Code version range is skipped at install/update/load -- this is a per-plugin `plugin.json` field, not a marketplace-catalog field, so it does not touch this repo's own `.claude-plugin/marketplace.json`; it is a real opportunity for the three plugins this catalog points to (tracked out of this repo, see Future opportunities), and `tamirs-superpowers` is covered by its own nightly pass. 2.1.323 also refuses marketplace names `npm`, `pip`, `uv`, `cargo`, `github` and `gh` as reserved -- `tamirs-marketplace` is unaffected -- and fixes one malformed `renames` map entry breaking a marketplace's other renames, which does not apply since this catalog's manifest declares no `renames`. **2.1.325** lets a marketplace `ref` pin the full ID of any commit on a branch or tag, with the caveat that a client older than 2.1.325 cannot clone a marketplace pinned that way; this catalog's three plugin entries all pin a branch (`master`/`main`), not a commit SHA, so they are unaffected and remain readable on every validated Claude Code version -- noted in the install guide so a future commit-pin isn't chosen without knowing the floor it would raise. 2.1.325 also hardens unsafe paths/links in a plugin's folder (`claude plugin validate` now reports them) and changes scheduled tasks/`/loop` to ask before running a skill that declares `allowed-tools` or hooks -- this catalog's own `run-plugins-catalog` skill declares `allowed-tools: [Bash]`, so an unattended scheduled task or `/loop` run on 2.1.325+ now asks before invoking it unless `Skill(run-plugins-catalog)` is added to `permissions.allow`; documented in the install guide's Managed section and Troubleshooting table since this is a real, user-facing behavior change for anyone automating this skill. **2.1.326** tolerates a malformed `plugin.json` display field (e.g. `author`, `homepage`) by loading the plugin anyway instead of refusing it, which only relaxes validation and cannot regress this catalog's already-clean manifests. **2.1.327** ships no catalog-manifest-relevant change for a marketplace-only repository (its plugin/MCP/hook items are terminal UI fixes and an `mcp add-json` CLI convenience). Nothing in 2.1.323-2.1.327 requires a change to the marketplace manifest schema or `.agents/skills` frontmatter. Prior: Documentary review 2026-11-11 against the published anthropics/claude-code CHANGELOG.md, covering 2.1.319 through the newest release **2.1.322** (no 2.1.320 was published; the sequence jumps 2.1.319 to 2.1.321). `validated_against` and `latest_known` advance **2.1.319 -> 2.1.322** (no live CLI on this run, so this is changelog-only, same method tier as the Codex/OpenCode documentary reviews recorded below). Reviewed for catalog surface: **2.1.321** fixes plugin auto-updates and `/plugin` marketplace updates re-downloading a plugin for every worktree or folder of a repository (reliability win for this catalog's installs in multi-worktree setups, no manifest change needed); fixes project skills, commands and agents staying missing after their folder disappears and returns mid-session, including after entering a worktree (e.g. `git stash`) -- relevant to this catalog's skills surviving worktree operations, no manifest change; changes managed `extraKnownMarketplaces` so a declared marketplace name can no longer be taken over by another source, an entry from elsewhere is hidden, and plugins the declared marketplace lists are reinstalled from it -- documented in the install guide's Managed (enterprise) environments section, no manifest change (this catalog is not itself declared via `extraKnownMarketplaces` by default, but admins who pin it that way benefit). **2.1.322** ships one line, fast mode on Vertex -- no catalog surface. Nothing in 2.1.321/2.1.322 touches the marketplace manifest schema or `.agents/skills` frontmatter. Prior: Live-CLI revalidation on 2026-11-06 -- `claude --version` on the maintainer machine reports `2.1.319 (Claude Code)`, matching the newest release published on GitHub (anthropics/claude-code v2.1.319, 2026-11-06T17:04Z, confirmed via `gh release view`). `validated_against` and `latest_known` both advance from 2.1.318 to **2.1.319** (one release). Ran live against the 2.1.319 CLI: `claude plugin validate --strict .` (marketplace manifest: passed), `make validate-skills` (`claude plugin validate --strict --json .agents/skills`: PASS, 0 findings), `scripts/validate-marketplace.sh .` with the CLI step enabled (passed; 3 pre-existing warnings), then `make repo-standards-gate` and `make agent:check`. Reviewed the 2.1.319 notes for catalog surface: `--add-dir` directories now register plugin marketplaces only after that directory's own trust dialog is accepted (install-time host behavior; this catalog is added with `claude plugin marketplace add`, not via `--add-dir`); `claude plugin update` / `/plugin` \"Update now\" and background auto-update now install dependencies added by a new plugin version (host-side fix; this catalog's one `allowCrossMarketplaceDependenciesOn` entry needs no change); `${CLAUDE_PLUGIN_ROOT}` is now substituted in a plugin `subagentStatusLine` (plugin-side, none of this catalog's manifests declare one); VS Code's remove-marketplace confirmation now checks installed plugins (host UI). The rest (auto mode server check, MCP tasks, `permissions.denyInsteadOfPrompting`, apps gateway, Bash permission fixes, Claude in Chrome shortcut tools removed) is host/CLI/gateway surface. None touches the marketplace manifest schema or `.agents/skills` frontmatter.",
       "install_doc": "docs/user/install/claude-code.md",
       "doc_urls": [
         "https://code.claude.com/docs/en/plugin-marketplaces",
@@ -105,7 +105,48 @@
         "headersHelper-env-var-corruption-fix-reviewed-2.1.316",
         "sdk-hook-onfailure-block-reviewed-2.1.317",
         "stdio-mcp-reprobe-pin-reviewed-2.1.318",
-        "deniedmcpservers-url-match-reviewed-2.1.318"
+        "deniedmcpservers-url-match-reviewed-2.1.318",
+        "add-dir-marketplace-trust-dialog-gate-reviewed-2.1.319",
+        "plugin-update-new-dependency-install-fix-reviewed-2.1.319",
+        "subagentstatusline-plugin-root-substitution-reviewed-2.1.319",
+        "vscode-remove-marketplace-installed-check-reviewed-2.1.319",
+        "plugin-autoupdate-per-worktree-redownload-fix-reviewed-2.1.321",
+        "skills-missing-folder-restore-worktree-fix-reviewed-2.1.321",
+        "extraknownmarketplaces-declared-name-takeover-fix-docs-2.1.321",
+        "vertex-fast-mode-reviewed-2.1.322",
+        "plugin-json-engines-claude-code-range-reviewed-2.1.323",
+        "reserved-marketplace-names-check-reviewed-2.1.323",
+        "marketplace-renames-malformed-entry-fix-reviewed-2.1.323",
+        "marketplace-ref-full-commit-id-pin-docs-2.1.325",
+        "plugin-unsafe-path-validate-report-reviewed-2.1.325",
+        "scheduled-task-loop-skill-permission-ask-docs-2.1.325",
+        "plugin-json-malformed-display-field-tolerance-reviewed-2.1.326",
+        "auto-mode-opus-sonnet-4.6-reviewed-2.1.328",
+        "mcp-tool-hook-onfailure-block-reviewed-2.1.328",
+        "status-marketplace-autoupdate-row-reviewed-2.1.329",
+        "plugin-install-json-command-diagnostics-reviewed-2.1.330",
+        "marketplace-fetch-notice-session-repo-reviewed-2.1.330",
+        "plugin-json-optional-dependencies-field-docs-2.1.331",
+        "marketplace-managed-autoupdate-default-nov30-docs-2.1.331",
+        "mcp-server-hosted-skills-beta-reviewed-2.1.332",
+        "preskillshellcommand-hook-reviewed-2.1.332",
+        "plugin-validate-runs-list-reviewed-2.1.333",
+        "optional-dependencies-first-session-fix-reviewed-2.1.333",
+        "user-config-default-in-skills-fix-reviewed-2.1.334",
+        "plugin-list-json-requiredbyorganization-docs-2.1.335",
+        "plugin-validate-bin-folder-strict-checked-2.1.336",
+        "plugin-update-https-fallback-reviewed-2.1.336",
+        "plugin-install-git-address-docs-2.1.337",
+        "skill-run-in-background-reviewed-2.1.337",
+        "plugin-install-user-scope-immediate-docs-2.1.339",
+        "open-session-loads-new-plugins-reviewed-2.1.339",
+        "frontmatter-64kb-limit-checked-2.1.340",
+        "accept-edits-mv-asks-docs-2.1.340",
+        "third-party-listing-edits-need-version-reviewed-2.1.340",
+        "plugin-install-hang-timeout-fix-reviewed-2.1.341",
+        "marketplace-bad-manifest-update-fix-reviewed-2.1.345",
+        "plugin-validate-bin-folder-note-2.1.346",
+        "plugin-uninstall-leftover-secrets-warning-docs-2.1.346"
       ],
       "capabilities": [
         "marketplace",
@@ -115,12 +156,12 @@
     "cursor": {
       "supported_min": "3.18.9",
       "supported_min_source": "Cursor documents no minimum version for plugins; the floor is the version actually validated rather than guessed. The previous 0.45.0 floor predates Cursor's plugin system entirely",
-      "validated_against": "3.29.9",
-      "latest_known": "3.29.9",
+      "validated_against": "3.33.23",
+      "latest_known": "3.33.23",
       "changelog_feature": "3.11",
-      "changelog_date": "2026-11-05",
-      "verified_on": "2026-11-06",
-      "verification_method": "Documentary review 2026-11-06: official Cursor download API stable desktop **3.29.9**, matched by `cursor --version` on the review machine; cursor.com/changelog through date-only **2026-11-05** (Live Apps, a cloud-agent feature with no plugin/marketplace impact); cursor.com/docs/plugins re-read (Dashboard section renamed Plugins & MCPs; Import from Repo also accepts GitLab/Bitbucket/Azure DevOps). Catalog remains manifest-only. Prior: Documentary review 2026-11-01: official Cursor download API stable desktop **3.27.22**; cursor.com/changelog through date-only **2026-10-20** (Agent SDK GA); IDE notes cover 3.26/3.27. Catalog remains manifest-only — no Cursor runtime.",
+      "changelog_date": "2026-11-06",
+      "verified_on": "2026-11-29",
+      "verification_method": "Documentary review 2026-12-06: official Cursor download API stable desktop **3.33.23**; cursor.com/changelog still through date-only **2026-11-06** (Voice Chat) and **2026-11-05** (Live Apps); IDE + Agents Window notes through **3.31** (no 3.32/3.33 sections yet); CLI changelog through **2026-11-19**. Staff-confirmed 3.33 Agents Window chat-import skips timed-out chats. Catalog remains manifest-only \u2014 no plugin API change. Cloud Agent week-of-2026-11-09: per-env MCP allowlists; Always create PRs; network-info; Slack MCP sign-in. Prior: 3.32.10 (2026-11-29).",
       "install_doc": "docs/user/install/cursor.md",
       "doc_urls": [
         "https://cursor.com/docs/plugins",
@@ -198,7 +239,18 @@
         "environments-api-docs-2026-10-16",
         "desktop-3.27.12",
         "ide-3.26-3.27-docs",
-        "dashboard-plugins-and-mcps-label-2026-11-06"
+        "dashboard-plugins-and-mcps-label-2026-11-06",
+        "voice-chat-agents-docs-2026-11-06",
+        "desktop-3.31.15",
+        "cli-changelog-2026-11-19",
+        "ide-notes-through-3.31",
+        "marketplace-install-progress-docs-3.30",
+        "desktop-cli-observed-3.32.10",
+        "agents-window-notes-through-3.31",
+        "ide-mcp-admin-limits-3.31",
+        "desktop-cli-observed-3.33.23",
+        "agents-window-chat-import-skip-timeouts-3.33",
+        "env-per-environment-mcp-allowlists-2026-11-09"
       ],
       "capabilities": [
         "marketplace",
@@ -232,7 +284,7 @@
       "validated_against": "1.19.5",
       "latest_known": "1.19.5",
       "verified_on": "2026-11-06",
-      "verification_method": "Live CLI validation 2026-11-06 with OpenCode 1.19.5 (`npx opencode-ai@1.19.5`, isolated XDG_CONFIG_HOME, OPENCODE_CONFIG_CONTENT pointing skills.paths at this repo's .agents/skills, external skill scans disabled): `opencode debug skill` resolved run-plugins-catalog to its SKILL.md. 1.19.5 is the version npm's opencode-ai latest tag, GitHub's Latest release and the opencode.ai/install script (OpenCode 1 only) agree on. The separate OpenCode 2.x line (2.2.5) has no `opencode debug skill` subcommand, so this method is 1.x-only and 2.x is unverified. Prior: `opencode --version` on the maintainer machine (reported 1.18.29); latest from registry.npmjs.org/opencode-ai. OpenCode has no marketplace, so the catalog itself cannot be installed — skill discovery is verified directly with `opencode debug skill`, pointing `skills.paths` at this repo's `.agents/skills` and confirming `run-plugins-catalog` resolves to its `SKILL.md`",
+      "verification_method": "Live CLI validation 2026-11-06 with OpenCode 1.19.5 (`npx opencode-ai@1.19.5`, isolated XDG_CONFIG_HOME, OPENCODE_CONFIG_CONTENT pointing skills.paths at this repo's .agents/skills, external skill scans disabled): `opencode debug skill` resolved run-plugins-catalog to its SKILL.md. 1.19.5 is the version npm's opencode-ai latest tag, GitHub's Latest release and the opencode.ai/install script (OpenCode 1 only) agree on. The separate OpenCode 2.x line (2.2.5) has no `opencode debug skill` subcommand, so this method is 1.x-only and 2.x is unverified. Prior: `opencode --version` on the maintainer machine (reported 1.18.29); latest from registry.npmjs.org/opencode-ai. OpenCode has no marketplace, so the catalog itself cannot be installed \u2014 skill discovery is verified directly with `opencode debug skill`, pointing `skills.paths` at this repo's `.agents/skills` and confirming `run-plugins-catalog` resolves to its `SKILL.md`",
       "install_doc": "docs/user/install/opencode.md",
       "doc_urls": [
         "https://opencode.ai/docs/skills/",
@@ -247,7 +299,7 @@
         "per-plugin-clone"
       ],
       "capability_gaps": {
-        "marketplace": "OpenCode has no plugin marketplace and no plugin manifest, so this catalog cannot be added as an install source. Each plugin repo is installed directly — clone it and point `skills.paths` at its `skills/` directory, or symlink it into the OpenCode skills directory. Every plugin in this catalog ships its own `opencode.json` and its own OpenCode install guide.",
+        "marketplace": "OpenCode has no plugin marketplace and no plugin manifest, so this catalog cannot be added as an install source. Each plugin repo is installed directly \u2014 clone it and point `skills.paths` at its `skills/` directory, or symlink it into the OpenCode skills directory. Every plugin in this catalog ships its own `opencode.json` and its own OpenCode install guide.",
         "catalog_discovery": "There is no OpenCode equivalent of listing plugins from a remote catalog. The plugin table in this repo's README is the discovery surface; installation is then per-repo."
       }
     }

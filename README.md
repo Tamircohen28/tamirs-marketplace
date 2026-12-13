@@ -9,8 +9,8 @@
   <a href="https://github.com/Tamircohen28/tamirs-marketplace/actions/workflows/ci.yml"><img src="https://github.com/Tamircohen28/tamirs-marketplace/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="Version 2.0.0" />
-  <img src="https://img.shields.io/badge/Claude%20Code-2.1.319-blueviolet" alt="Claude Code 2.1.319" />
-  <img src="https://img.shields.io/badge/Cursor-3.29.9-000000" alt="Cursor 3.29.9" />
+  <img src="https://img.shields.io/badge/Claude%20Code-2.1.346-blueviolet" alt="Claude Code 2.1.346" />
+  <img src="https://img.shields.io/badge/Cursor-3.33.23-000000" alt="Cursor 3.33.23" />
   <img src="https://img.shields.io/badge/Codex-0.167.0-412991" alt="Codex 0.167.0" />
   <img src="https://img.shields.io/badge/OpenCode-1.19.5-fab283" alt="OpenCode 1.19.5" />
 </p>
@@ -34,16 +34,19 @@
 
 | Target | Minimum | Validated against | Catalog install | Install guide |
 |--------|---------|-------------------|-----------------|---------------|
-| [Claude Code](https://code.claude.com/docs/en/plugin-marketplaces) | 2.0.0 | **2.1.319** | ✅ marketplace | [claude-code.md](docs/user/install/claude-code.md) |
-| [Cursor](https://cursor.com/docs/plugins) | 3.18.9 | **3.29.9** | ✅ team marketplace | [cursor.md](docs/user/install/cursor.md) |
+| [Claude Code](https://code.claude.com/docs/en/plugin-marketplaces) | 2.0.0 | **2.1.346** | ✅ marketplace | [claude-code.md](docs/user/install/claude-code.md) |
+| [Cursor](https://cursor.com/docs/plugins) | 3.18.9 | **3.33.23** | ✅ team marketplace | [cursor.md](docs/user/install/cursor.md) |
 | [Codex](https://developers.openai.com/codex/plugins) | 0.40.0 | **0.167.0** | ✅ marketplace | [codex.md](docs/user/install/codex.md) |
 | [OpenCode](https://opencode.ai/docs/skills/) | 1.16.2 | **1.19.5** | ❌ no marketplace — install per plugin | [opencode.md](docs/user/install/opencode.md) |
 
-Cursor 3.29.9 was checked against the official download API and a local `cursor --version`;
-OpenCode 1.19.5 and Codex 0.167.0 were validated live on 2026-11-06 (see below). Claude Code 2.1.319 was
-confirmed live on 2026-11-06 against the GitHub release for anthropics/claude-code and a local
-`claude --version` of 2.1.319: `claude plugin validate --strict` passed on this catalog's
-manifest and on `.agents/skills`, on top of the prior 2.1.318 confirmation.
+Cursor 3.33.23 was checked against the official download API and a local `cursor --version`;
+OpenCode 1.19.5 and Codex 0.167.0 were validated live on 2026-11-06 (see below). Claude Code 2.1.346 was
+validated live on 2026-12-13 against a local `claude --version` of 2.1.346:
+`claude plugin validate --strict` passed on this catalog's manifest and on `.agents/skills`.
+2.1.337 adds `/plugin install <git address>` for installing one plugin straight from its
+repo (documented in the install guide); 2.1.336's `--strict` failure on `bin/` files,
+eased to a note in 2.1.346, never applied here. Nothing in 2.1.333 – 2.1.346 touches the
+marketplace manifest schema.
 Codex 0.167.0 was validated live on 2026-11-06: `codex plugin marketplace add` plus
 `codex plugin list` resolved this catalog's native `.agents/plugins/marketplace.json` with all
 three plugins. Floors, verification methods, and OpenCode's documented capability gaps:
@@ -53,9 +56,9 @@ three plugins. Floors, verification methods, and OpenCode's documented capabilit
 
 | Plugin | Repo | Description |
 |--------|------|-------------|
-| `tamirs-superpowers` | [Tamircohen28/tamirs-superpowers](https://github.com/Tamircohen28/tamirs-superpowers) | A portable agent toolkit — 31 skills, 10 specialist agents, worktree hooks and MCP stubs — shipped from one canonical source to six agent surfaces across five platforms: Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI and OpenCode. |
+| `tamirs-superpowers` | [Tamircohen28/tamirs-superpowers](https://github.com/Tamircohen28/tamirs-superpowers) | A portable agent toolkit — 30 skills, 10 specialist agents, worktree hooks and MCP stubs — shipped from one canonical source to six agent surfaces across five platforms: Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI and OpenCode. |
 | `jose-claudinho` | [Tamircohen28/jose-claudinho](https://github.com/Tamircohen28/jose-claudinho) | AI assistant manager for Sport5 Fantasy World Cup 2026 — Plugin + MCP |
-| `headhunter` | [Tamircohen28/headhunter](https://github.com/Tamircohen28/headhunter) | AI job-search co-pilot: CRM pipeline, interview prep, CV tailoring, job discovery, salary negotiation, and analytics — all from your terminal. |
+| `headhunter` | [Tamircohen28/headhunter](https://github.com/Tamircohen28/headhunter) | AI job-search co-pilot: pipeline CRM, interview prep, CV tailoring, job discovery, salary negotiation, network mapping and analytics. Works in Claude Code, Cursor, Codex CLI and OpenCode. |
 
 Descriptions come from each plugin repo's GitHub description (`make sync-descriptions`).
 
