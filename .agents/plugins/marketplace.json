@@ -44,7 +44,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity",
-      "description": "AI job-search co-pilot: CRM pipeline, interview prep, CV tailoring, job discovery, salary negotiation, and analytics \u2014 all from your terminal."
+      "description": "AI job-search co-pilot: pipeline CRM, interview prep, CV tailoring, job discovery, salary negotiation, network mapping and analytics. Works in Claude Code, Cursor, Codex CLI and OpenCode."
     }
   ]
 }
