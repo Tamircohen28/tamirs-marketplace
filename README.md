@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="Version 2.0.0" />
   <img src="https://img.shields.io/badge/Claude%20Code-2.1.346-blueviolet" alt="Claude Code 2.1.346" />
-  <img src="https://img.shields.io/badge/Cursor-3.33.23-000000" alt="Cursor 3.33.23" />
+  <img src="https://img.shields.io/badge/Cursor-3.34.14-000000" alt="Cursor 3.34.14" />
   <img src="https://img.shields.io/badge/Codex-0.167.0-412991" alt="Codex 0.167.0" />
   <img src="https://img.shields.io/badge/OpenCode-1.19.5-fab283" alt="OpenCode 1.19.5" />
 </p>
@@ -35,11 +35,12 @@
 | Target | Minimum | Validated against | Catalog install | Install guide |
 |--------|---------|-------------------|-----------------|---------------|
 | [Claude Code](https://code.claude.com/docs/en/plugin-marketplaces) | 2.0.0 | **2.1.346** | ✅ marketplace | [claude-code.md](docs/user/install/claude-code.md) |
-| [Cursor](https://cursor.com/docs/plugins) | 3.18.9 | **3.33.23** | ✅ team marketplace | [cursor.md](docs/user/install/cursor.md) |
+| [Cursor](https://cursor.com/docs/plugins) | 3.18.9 | **3.34.14** | ✅ team marketplace | [cursor.md](docs/user/install/cursor.md) |
 | [Codex](https://developers.openai.com/codex/plugins) | 0.40.0 | **0.167.0** | ✅ marketplace | [codex.md](docs/user/install/codex.md) |
 | [OpenCode](https://opencode.ai/docs/skills/) | 1.16.2 | **1.19.5** | ❌ no marketplace — install per plugin | [opencode.md](docs/user/install/opencode.md) |
 
-Cursor 3.33.23 was checked against the official download API and a local `cursor --version`;
+Cursor **3.34.14** was checked documentarily against the official download API on 2026-12-13
+(changelog through Multiplayer Agents **2026-12-07**);
 OpenCode 1.19.5 and Codex 0.167.0 were validated live on 2026-11-06 (see below). Claude Code 2.1.346 was
 validated live on 2026-12-13 against a local `claude --version` of 2.1.346:
 `claude plugin validate --strict` passed on this catalog's manifest and on `.agents/skills`.

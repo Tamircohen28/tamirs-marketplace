@@ -156,12 +156,12 @@
     "cursor": {
       "supported_min": "3.18.9",
       "supported_min_source": "Cursor documents no minimum version for plugins; the floor is the version actually validated rather than guessed. The previous 0.45.0 floor predates Cursor's plugin system entirely",
-      "validated_against": "3.33.23",
-      "latest_known": "3.33.23",
+      "validated_against": "3.34.14",
+      "latest_known": "3.34.14",
       "changelog_feature": "3.11",
-      "changelog_date": "2026-11-06",
-      "verified_on": "2026-11-29",
-      "verification_method": "Documentary review 2026-12-06: official Cursor download API stable desktop **3.33.23**; cursor.com/changelog still through date-only **2026-11-06** (Voice Chat) and **2026-11-05** (Live Apps); IDE + Agents Window notes through **3.31** (no 3.32/3.33 sections yet); CLI changelog through **2026-11-19**. Staff-confirmed 3.33 Agents Window chat-import skips timed-out chats. Catalog remains manifest-only \u2014 no plugin API change. Cloud Agent week-of-2026-11-09: per-env MCP allowlists; Always create PRs; network-info; Slack MCP sign-in. Prior: 3.32.10 (2026-11-29).",
+      "changelog_date": "2026-12-07",
+      "verified_on": "2026-12-13",
+      "verification_method": "Documentary review 2026-12-13: official Cursor download API stable desktop **3.34.14**; cursor.com/changelog through date-only **2026-12-07** (Multiplayer Agents); prior Voice Chat **2026-11-06** / Live Apps **2026-11-05**; CLI/Grok Build changelog through **2026-12-05**. IDE + Agents Window notes through **3.31**. Catalog remains manifest-only \u2014 no plugin API change. Multiplayer Agents: team marketplace installs remain the path for shared-surface Cloud Agents (personal skills/secrets no longer load).",
       "install_doc": "docs/user/install/cursor.md",
       "doc_urls": [
         "https://cursor.com/docs/plugins",
@@ -248,9 +248,12 @@
         "desktop-cli-observed-3.32.10",
         "agents-window-notes-through-3.31",
         "ide-mcp-admin-limits-3.31",
-        "desktop-cli-observed-3.33.23",
         "agents-window-chat-import-skip-timeouts-3.33",
-        "env-per-environment-mcp-allowlists-2026-11-09"
+        "env-per-environment-mcp-allowlists-2026-11-09",
+        "multiplayer-agents-2026-12-07",
+        "team-marketplace-for-multiplayer-2026-12-07",
+        "desktop-cli-observed-3.34.14",
+        "cli-changelog-2026-12-05"
       ],
       "capabilities": [
         "marketplace",
