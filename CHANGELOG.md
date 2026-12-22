@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ---
 
 ## [Unreleased]
+- **Cursor 3.11 (+2026-12-07 / desktop 3.34.14):** desktop pin **3.33.23 → 3.34.14**; `changelog_date` **2026-11-06 → 2026-12-07**; `cli_changelog_date` → **2026-12-05**. Document **Multiplayer Agents** (team marketplace path for shared-surface Cloud Agents). `Tamircohen28/plugins` redirects here. Catalog remains manifest-only. Cursor-only.
 - **Cursor 3.11 (+2026-11-06 / desktop 3.33.23):** desktop/`validated_against`/`latest_known` **3.32.10 → 3.33.23**. Document **3.33** chat-import skip-on-timeout and Cloud Agent week-of-2026-11-09 controls. Catalog remains manifest-only. Cursor-only (`Tamircohen28/plugins` alias).
 
 - **Cursor 3.11 (+2026-11-06 / desktop 3.32.10):** desktop/`validated_against`/`latest_known` **3.31.15 → 3.32.10**; `cli_changelog_date` **2026-11-17 → 2026-11-19**. Document IDE+Agents Window notes through **3.31** (marketplace install progress/admin refusal; MCP admin limit labels). Catalog remains manifest-only. Cursor-only (`Tamircohen28/plugins` alias).
