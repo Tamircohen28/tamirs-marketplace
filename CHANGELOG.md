@@ -16,6 +16,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Cursor 3.11 (+2026-11-06 / desktop 3.31.15):** desktop/validated/latest pin **3.30.14 → 3.31.15** (download API 2026-11-22); `cli_changelog_date` **2026-08-26 → 2026-11-17**. Feature pin **3.11** / **2026-11-06**. Document IDE 3.30 marketplace install progress / admin-refusal UX and CLI through **2026-11-17**. Catalog remains manifest-only. Cursor-only.
 
 ### Changed
+- **`tamirs-superpowers` installs from the tag `claude-full` on Claude.** That tag is the
+  full plugin (30 skills, 10 agents, hooks, mod) built for Claude from each release from
+  6.7.1 on, with one plugin manifest in the tree; the source repository holds nested ones.
+  The Codex entry stays on `master` through `CODEX_REF_OVERRIDES` in
+  `scripts/generate-marketplaces.py`, because the tag carries no Codex files, and the
+  Cursor entry has no ref.
 - **Claude Code 2.1.346 validated live (2026-12-13).** `validated_against` and
   `latest_known` advance **2.1.332 → 2.1.346** against a local `claude --version` of
   2.1.346 (no 2.1.338, 2.1.342, 2.1.343 or 2.1.344 was published).
