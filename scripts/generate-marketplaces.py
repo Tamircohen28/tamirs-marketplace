@@ -20,6 +20,13 @@ CODEX_CATEGORY_OVERRIDES: dict[str, str] = {
     "headhunter": "Productivity",
 }
 
+# Optional per-plugin Codex ref overrides. The Claude entry of tamirs-superpowers installs
+# the generated Claude-only tree at the tag `claude-full`, which carries no Codex files, so
+# Codex keeps installing the source branch.
+CODEX_REF_OVERRIDES: dict[str, str] = {
+    "tamirs-superpowers": "master",
+}
+
 
 def load_claude_manifest() -> dict:
     with CLAUDE_MANIFEST.open(encoding="utf-8") as f:
@@ -65,6 +72,7 @@ def build_codex_manifest(claude: dict) -> dict:
     plugins = []
     for entry in claude["plugins"]:
         repo, ref = parse_github_source(entry["source"])
+        ref = CODEX_REF_OVERRIDES.get(entry["name"], ref)
         plugin: dict = {
             "name": entry["name"],
             "source": {
